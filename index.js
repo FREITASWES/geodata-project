@@ -6,6 +6,14 @@ const locations = [];
 fs.createReadStream('locations.csv')
     .pipe(csv())
     .on('date', (row) => {
+
+        const latitudeNumber = parseFloat(row.latitude);
+        const longitudeNumber = parseFloat(row.longitude);
+
+        if(row.name.trim() === "" || Number.isNaN(latitudeNumber) || Number.isNaN(longitudeNumber)) {
+            console.log("Invalid data");
+            return;
+        }
         locations.push(row);
     })
     .on('end', () => {
