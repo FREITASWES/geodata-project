@@ -26,15 +26,15 @@
 
             <script>
 
-            const localidades = [{"id":"1","nome":"matriz SP","latitude":"-23.5505","longitude":"-46.6333","categoria":"Sede","descricao":"Escritório principal"},{"id":"2","nome":"Centro Logistico","latitude":"-23.5145","longitude":"-46.7458","categoria":"Logistica","descricao":"Galpão A1"},{"id":"3","nome":"Ponto de Apoio","latitude":"-23.4682","longitude":"-46.5273","categoria":"Apoio","descricao":"Unidade Guarulhos"}];
+            const locations = [{"id":"1","name":"matriz SP","latitude":"-23.5505","longitude":"-46.6333","categoria":"Sede","descricao":"Escritório principal"},{"id":"2","name":"Centro Logistico","latitude":"-23.5145","longitude":"-46.7458","categoria":"Logistica","descricao":"Galpão A1"},{"id":"3","name":"Ponto de Apoio","latitude":"-23.4682","longitude":"-46.5273","categoria":"Apoio","descricao":"Unidade Guarulhos"}];
 
             const map = L.map('map').setView
                 ([-23.511066666666665, -46.635466666666666],
                 13
             );
 
-            for(let i = 0; i < localidades.length; i++){
-                L.marker([localidades[i].latitude, localidades[i].longitude])
+            for(let i = 0; i < locations.length; i++){
+                L.marker([locations[i].latitude, locations[i].longitude])
                 .addTo(map);
             }
 

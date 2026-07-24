@@ -3,18 +3,27 @@ const fs = require('fs');
 
 const locations = [];
 
+function validateLocation(row) {
+    const latitudeNumber = parseFloat(row.latitude);
+    const longitudeNumber = parseFloat(row.longitude);
+
+    row.name = row.name.trim();
+
+    const invalidCharacters = /[^A-Za-z0-9 ]/;
+
+    if(row.name.trim() === "" || Number.isNaN(latitudeNumber) || Number.isNaN(longitudeNumber) || invalidCharacters.test(row.name)) {
+        console.error("Invalid data:", row);
+        return false;
+    }
+    return true;
+}
+
 fs.createReadStream('locations.csv')
     .pipe(csv())
-    .on('date', (row) => {
-
-        const latitudeNumber = parseFloat(row.latitude);
-        const longitudeNumber = parseFloat(row.longitude);
-
-        if(row.name.trim() === "" || Number.isNaN(latitudeNumber) || Number.isNaN(longitudeNumber)) {
-            console.log("Invalid data");
-            return;
+    .on('data', (row) => {
+        if(validateLocation(row)) {
+            locations.push(row);
         }
-        locations.push(row);
     })
     .on('end', () => {
 
